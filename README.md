@@ -1,0 +1,64 @@
+# PolicyClash
+
+PolicyClash is a document-grounded insurance policy review prototype. It ingests text PDFs, extracts cited clauses, flags possible conflicts, checks them against a rule library, and provides sourced answers through a local API and React interface. An optional bounded agent can search evidence and propose tasks for approval.
+
+```mermaid
+flowchart LR
+  U[PDF upload] --> I[Page ingest and chunking]
+  I --> C[Clause extraction]
+  C --> J[Conflict judge]
+  J --> R[Rule check]
+  R --> P[Resolution plan]
+  I --> API[FastAPI]
+  C --> API
+  J --> API
+  R --> API
+  P --> API
+  API --> UI[React and Vite UI]
+  UI --> A[Optional tool-using agent]
+  A --> API
+```
+
+## Setup
+
+Install Python 3.11, Node.js, and Git. From the project root:
+
+```bash
+python -m venv .venv
+# Activate .venv, then:
+python -m pip install -r requirements.txt
+cp .env.example .env
+```
+
+Add provider keys to `.env` only if using hosted models. Start the backend with `uvicorn main:app --reload`. In another terminal, run `cd frontend && cp .env.example .env && npm install && npm run dev`. Open the Vite URL shown in the terminal. CrewAI is optional and uses its separate environment: see `crew/README.md`.
+
+## Screenshots
+
+![Documents screen](screenshots/documents.png)
+
+![Conflict review screen](screenshots/conflicts.png)
+
+![Grounded chat screen](screenshots/chat.png)
+
+## Evaluation
+
+| Measure | Result |
+|---|---|
+| Retrieval hit@4 | Not measured |
+| Conflict detection | Not measured: `conflicts.json` is missing |
+| Clause quote verification | Not measured: `docs/clauses.jsonl` is missing |
+| Retrieval configurations | Not measured: `langchain_text_splitters` is unavailable |
+| Safety checks | Not measured: `openai` is unavailable |
+
+The sample is tiny, with eight planted conflicts, so it cannot estimate production performance. See [`eval/results.md`](eval/results.md) for run details.
+
+## Limits
+
+This prototype is not legal advice. It extracts text PDFs only; scanned documents need OCR. Sample data is fictional. The evaluation set is small and currently lacks measured scores.
+
+## Future work
+
+- Add OCR support and verify page-level citations for scanned files.
+- Expand the synthetic evaluation set and run repeatable retrieval and safety benchmarks.
+- Add user authentication, document isolation, and durable job/action storage.
+# Policy
