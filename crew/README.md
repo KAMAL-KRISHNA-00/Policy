@@ -7,7 +7,7 @@ cd crew
 py -3.11 -m venv venv
 .\venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-Copy-Item .env.example .env # add GROQ_API_KEY
+# Create .env in this folder and set GROQ_API_KEY to your account key.
 python conflict_crew.py
 python check_citations.py
 ```
