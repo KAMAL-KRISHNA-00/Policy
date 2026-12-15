@@ -16,9 +16,10 @@ from backend.rules import Resolution, RuleCheck, check_rules, import_rule_from_u
 from backend.store import get_collection
 from backend.agent import AgentAnswer, ask_agent
 from backend.tools import PENDING_ACTIONS
+from backend.config import RUNTIME_DIR
 
 router = APIRouter()
-DOC_DIR = Path("docs")
+DOC_DIR = RUNTIME_DIR / "docs"
 MAX_UPLOAD = 20 * 1024 * 1024
 JOBS: dict[str, dict] = {}
 PENDING_RULES: dict[str, dict] = {}
@@ -114,7 +115,7 @@ async def upload(file: UploadFile = File(...), doc_type: str = Form(...)):
         raise HTTPException(413, "PDF exceeds 20 MB limit")
     if not data.startswith(b"%PDF"):
         raise HTTPException(400, "File content is not a PDF")
-    DOC_DIR.mkdir(exist_ok=True)
+    DOC_DIR.mkdir(parents=True, exist_ok=True)
     safe_name = f"{uuid.uuid4().hex}.pdf"
     path = DOC_DIR / safe_name
     path.write_bytes(data)
@@ -167,7 +168,7 @@ def _run_analysis(job_id: str, folder: str):
             row = json.loads(line)
             clauses.extend(row.get("clauses", []))
         conflicts = find_conflicts([__import__("backend.schemas", fromlist=["Clause"]).Clause.model_validate(c) for c in clauses])
-        Path("conflicts.json").write_text(json.dumps(conflicts, indent=2), encoding="utf-8")
+        (RUNTIME_DIR / "conflicts.json").write_text(json.dumps(conflicts, indent=2), encoding="utf-8")
         JOBS[job_id].update(status="completed", result={"conflicts": len(conflicts)})
     except Exception as exc:
         JOBS[job_id].update(status="failed", error=type(exc).__name__)
@@ -182,7 +183,7 @@ def analyze(background: BackgroundTasks):
 
 
 def _conflict_rows():
-    path = Path("conflicts.json")
+    path = RUNTIME_DIR / "conflicts.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
 
 
@@ -254,7 +255,8 @@ def approve_action(action_id: str):
     action = PENDING_ACTIONS.pop(action_id, None)
     if not action:
         raise HTTPException(404, "Pending action not found")
-    path = Path("actions.json")
+    path = RUNTIME_DIR / "actions.json"
+    RUNTIME_DIR.mkdir(parents=True, exist_ok=True)
     saved = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
     action["status"] = "approved"
     saved.append(action)

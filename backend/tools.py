@@ -9,6 +9,7 @@ from pathlib import Path
 from backend.conflicts import Conflict
 from backend.rules import Resolution, resolve
 from backend.retrieval import retrieve
+from backend.config import RUNTIME_DIR
 
 PENDING_ACTIONS: dict[str, dict] = {}
 SAFE_OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv, ast.USub: operator.neg, ast.UAdd: operator.pos}
@@ -39,7 +40,7 @@ def search_documents(query: str, doc_type: str = "") -> str:
 @_safe_tool
 def list_conflicts(severity: str = "") -> str:
     """List saved conflicts, optionally filtered by severity."""
-    path = Path("conflicts.json")
+    path = RUNTIME_DIR / "conflicts.json"
     rows = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
     return json.dumps([r for r in rows if not severity or r.get("severity") == severity])
 
@@ -47,7 +48,7 @@ def list_conflicts(severity: str = "") -> str:
 @_safe_tool
 def explain_conflict(conflict_id: str) -> str:
     """Return the grounded Resolution for a saved conflict index or clause id."""
-    path = Path("conflicts.json")
+    path = RUNTIME_DIR / "conflicts.json"
     rows = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
     row = next((r for i, r in enumerate(rows, 1) if str(i) == conflict_id or conflict_id in (r.get("clause_a_id"), r.get("clause_b_id"))), None)
     if not row:

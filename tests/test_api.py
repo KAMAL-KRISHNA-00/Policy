@@ -36,6 +36,19 @@ def test_vercel_api_prefix_health_route():
     assert response.json() == {"status": "ok"}
 
 
+def test_documents_list_is_available_without_embeddings():
+    from backend import api
+    from backend import store
+    original = store._client
+    store._client = None
+    try:
+        response = client.get("/documents")
+        assert response.status_code == 200
+        assert isinstance(response.json(), list)
+    finally:
+        store._client = original
+
+
 def test_frontend_is_served_by_fastapi():
     response = client.get("/")
     assert response.status_code == 200

@@ -1,6 +1,7 @@
 """Shared provider and document settings for PolicyClash."""
 
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 
@@ -35,7 +36,8 @@ CHUNK_SIZE = 500
 CHUNK_OVERLAP = 75
 RETRIEVAL_K = 4
 DISTANCE_THRESHOLD = 0.7
-CHROMA_PATH = "chroma_db"
+RUNTIME_DIR = Path(os.getenv("POLICYCLASH_DATA_DIR", "/tmp/policyclash" if os.getenv("VERCEL") else "."))
+CHROMA_PATH = os.getenv("CHROMA_PATH", str(RUNTIME_DIR / "chroma_db"))
 DEFAULT_TEMPERATURE = 0
 MAX_PAIRS_PER_TOPIC = 20
 
