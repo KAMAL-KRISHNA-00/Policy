@@ -32,6 +32,8 @@ cp .env.example .env.local
 
 Add provider keys to the ignored `.env.local` only if using hosted models. The backend loads this file. Start it with `uvicorn main:app --reload`. In another terminal, run `cd frontend && cp .env.example .env && npm install && npm run dev`. Open the Vite URL shown in the terminal. CrewAI is optional and uses its separate environment: see `crew/README.md`.
 
+For Vercel, connect the repository with its root directory set to the repository root. `vercel.json` builds and serves the Vite app from `frontend/dist`. Set `VITE_API_URL` in the Vercel project environment to the public URL of a deployed backend; `localhost:8000` is only for local development.
+
 ## Screenshots
 
 ![Documents screen](screenshots/documents.png)
