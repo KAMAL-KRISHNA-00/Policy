@@ -28,3 +28,9 @@ def test_oversized_pdf_rejected(monkeypatch):
 def test_path_traversal_source_rejected():
     response = client.delete("/documents/..%2F..%2Fx")
     assert response.status_code == 400
+
+
+def test_vercel_api_prefix_health_route():
+    response = client.get("/api/health")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}

@@ -1,4 +1,5 @@
-const base = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '');
+const localBase = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const base = (import.meta.env.DEV ? localBase : '/api').replace(/\/$/, '');
 
 async function request(path, options = {}) {
   const response = await fetch(`${base}${path}`, options);
@@ -8,6 +9,7 @@ async function request(path, options = {}) {
 }
 
 export const api = {
+  health: () => request('/health'),
   documents: () => request('/documents'),
   upload: (file, doc_type) => { const form = new FormData(); form.append('file', file); form.append('doc_type', doc_type); return request('/upload', { method: 'POST', body: form }); },
   remove: source => request(`/documents/${encodeURIComponent(source)}`, { method: 'DELETE' }),

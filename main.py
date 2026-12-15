@@ -15,6 +15,11 @@ app.add_middleware(
 )
 app.include_router(router)
 
+# Vercel routes the hosted browser API under /api; local development keeps root routes.
+api_app = FastAPI(title="PolicyClash API")
+api_app.include_router(router)
+app.mount("/api", api_app)
+
 
 @app.exception_handler(Exception)
 async def safe_error_handler(request: Request, exc: Exception):
