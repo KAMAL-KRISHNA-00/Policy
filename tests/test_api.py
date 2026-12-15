@@ -1,0 +1,30 @@
+from fastapi.testclient import TestClient
+
+from main import app
+
+client = TestClient(app)
+
+
+def test_non_pdf_extension_rejected():
+    response = client.post("/upload", data={"doc_type": "policy"},
+                           files={"file": ("policy.txt", b"%PDF-1.4", "application/pdf")})
+    assert response.status_code == 400
+
+
+def test_fake_pdf_rejected(monkeypatch, tmp_path):
+    monkeypatch.setattr("backend.api.DOC_DIR", tmp_path)
+    response = client.post("/upload", data={"doc_type": "policy"},
+                           files={"file": ("fake.pdf", b"not pdf", "application/pdf")})
+    assert response.status_code == 400
+
+
+def test_oversized_pdf_rejected(monkeypatch):
+    monkeypatch.setattr("backend.api.MAX_UPLOAD", 10)
+    response = client.post("/upload", data={"doc_type": "policy"},
+                           files={"file": ("large.pdf", b"%PDF-" + b"a" * 20, "application/pdf")})
+    assert response.status_code == 413
+
+
+def test_path_traversal_source_rejected():
+    response = client.delete("/documents/..%2F..%2Fx")
+    assert response.status_code == 400

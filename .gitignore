@@ -1,0 +1,13 @@
+.env
+.env.local
+venv/
+.venv/
+node_modules/
+chroma_db/
+docs/
+tasks.txt
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest-tmp/
+frontend/dist/

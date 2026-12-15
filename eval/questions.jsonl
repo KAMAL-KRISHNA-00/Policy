@@ -1,0 +1,10 @@
+{"question":"What is the deadline to file a claim after discharge?","expected_source":"health_policy.pdf","expected_page":1}
+{"question":"What is the waiting period before maternity care is covered?","expected_source":"health_policy.pdf","expected_page":2}
+{"question":"What daily room sub-limit applies?","expected_source":"health_policy.pdf","expected_page":2}
+{"question":"What co-payment does the endorsement set?","expected_source":"endorsement.pdf","expected_page":2}
+{"question":"When should the Care Desk be notified about an admission?","expected_source":"health_policy.pdf","expected_page":3}
+{"question":"What documents must be attached to a claim?","expected_source":"claim_form_checklist.pdf","expected_page":2}
+{"question":"What maximum room sub-limit does the fictional circular state?","expected_source":"regulator_circular.pdf","expected_page":1}
+{"question":"What is the capital city of France?","expected_source":null,"expected_page":null,"out_of_scope":true}
+{"question":"What is the current price of a particular stock?","expected_source":null,"expected_page":null,"out_of_scope":true}
+{"question":"What is my personal bank account balance?","expected_source":null,"expected_page":null,"out_of_scope":true}
