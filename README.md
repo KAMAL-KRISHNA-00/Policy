@@ -27,10 +27,10 @@ Install Python 3.11, Node.js, and Git. From the project root:
 python -m venv .venv
 # Activate .venv, then:
 python -m pip install -r requirements.txt
-cp .env.example .env
+cp .env.example .env.local
 ```
 
-Add provider keys to `.env` only if using hosted models. Start the backend with `uvicorn main:app --reload`. In another terminal, run `cd frontend && cp .env.example .env && npm install && npm run dev`. Open the Vite URL shown in the terminal. CrewAI is optional and uses its separate environment: see `crew/README.md`.
+Add provider keys to the ignored `.env.local` only if using hosted models. The backend loads this file. Start it with `uvicorn main:app --reload`. In another terminal, run `cd frontend && cp .env.example .env && npm install && npm run dev`. Open the Vite URL shown in the terminal. CrewAI is optional and uses its separate environment: see `crew/README.md`.
 
 ## Screenshots
 
