@@ -1,5 +1,5 @@
 const localBase = import.meta.env.VITE_API_URL || 'http://localhost:8000';
-const base = (import.meta.env.DEV ? localBase : '/api').replace(/\/$/, '');
+const base = (import.meta.env.DEV ? localBase : '').replace(/\/$/, '');
 
 async function request(path, options = {}) {
   const response = await fetch(`${base}${path}`, options);

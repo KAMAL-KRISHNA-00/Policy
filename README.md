@@ -31,7 +31,7 @@ python -m pip install -r requirements.txt
 
 Create an ignored `.env.local` in the project root and add `OPENAI_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`, and `ALLOWED_RULE_DOMAINS` if using hosted models. The backend loads this file. Start it with `uvicorn main:app --reload`. In another terminal, run `cd frontend && npm install`, create `frontend/.env` with `VITE_API_URL=http://localhost:8000`, then run `npm run dev`. Open the Vite URL shown in the terminal. CrewAI is optional and uses its separate environment: see `crew/README.md`.
 
-For Vercel, connect the repository with its root directory set to the repository root and set the project framework to **Services**. `vercel.json` routes the frontend and FastAPI backend through the same deployment; production browser requests use `/api`. Add provider keys as Vercel environment variables for hosted model calls. `.env.local` is only for local development.
+For Vercel, connect the repository with its root directory set to the repository root and use the **FastAPI** framework preset. The build command creates the React bundle, and FastAPI serves the UI and API from the same origin. Add provider keys as Vercel environment variables for hosted model calls. `.env.local` is only for local development.
 
 ## Screenshots
 

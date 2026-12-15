@@ -34,3 +34,13 @@ def test_vercel_api_prefix_health_route():
     response = client.get("/api/health")
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
+
+
+def test_frontend_is_served_by_fastapi():
+    response = client.get("/")
+    assert response.status_code == 200
+    assert '<div id="root">' in response.text
+    asset = response.text.split('src="', 1)[1].split('"', 1)[0]
+    asset_response = client.get(asset)
+    assert asset_response.status_code == 200
+    assert "javascript" in asset_response.headers["content-type"]
